@@ -1,0 +1,167 @@
+[
+  {
+   "name":"Сталинград",
+   "url": "http://62.109.3.230:80/stalingrad.mp3",
+   "genre":"Classics"
+  },
+  {
+   "name":"Европа+",
+   "url": "http://europaplus.hostingradio.ru:8014/ep-top256.mp3",
+   "genre":"Disco"
+  },
+  {
+    "name":"Romantic Sax on radio Glafir",
+    "url": "http://radio.glafir.ru:7000/easy-listen/va-romantic-sax",
+    "genre":"Jazz"
+  },
+  {
+    "name":"HearMe - Smooth Jazz",
+    "url": "http://hearme.fm:8158/stream",
+    "genre":"-Jazz"
+  },	
+  {
+    "name":"HearMe - Soulful Blues",
+    "url": "http://hearme.fm:8629/stream",
+    "genre":"-Jazz"
+  },	
+  {
+    "name":"HearMe - Blues Rock",
+    "url": "http://hearme.fm:8640/stream",
+    "genre":"Jazz"
+  },	
+  {
+    "name":"HearMe - 80s Metal",
+    "url": "http://hearme.fm:8564/stream",
+    "genre":"Rock"
+  },
+  {
+    "name":"Orban",
+    "url": "http://streaming6.locucionar.com:24076/stream",
+    "genre":"Disco"
+  },
+  {
+    "name":"HearMe - Classical Violin",
+    "url": "http://hearme.fm:10007/stream",
+    "genre":"Classics"
+  },
+  {
+    "name":"HearMe - Top 100 Rock",
+    "url": "http://hearme.fm:8133/stream",
+    "genre":"Rock"
+  },
+  {
+    "name":"MCBRadio",
+    "url": "http://mscp2.live-streams.nl:8000/live.mp3",
+    "genre":"Various"
+  },
+  {
+    "name":"Familyradio.de",
+    "url": "http://radio1.stream24.net:8280/live.mp3",
+    "genre":"Various"
+  },
+  {
+    "name":"Alvimonte FM",
+    "url": "http://live.paineldj.com.br:9658/live",
+    "genre":"Various"
+  },
+  {
+    "name":"Metronom FM",
+    "url": "http://metronom-fm.ro:8000/stream.ogg",
+    "genre":"Various"
+  },
+  {
+    "name":"PulsRadio 2000",
+    "url": "http://icecast1.pulsradio.com:8080/puls00AAC64.mp3",
+    "genre":"Various"
+  },
+  {
+    "name":"Radio Popular FM 98,7",
+    "url": "http://paineldj6.com.br:8199/live",
+    "genre":"Various"
+  },
+  {
+    "name":"BluBlu Radio",
+    "url": "http://lofos.win:9489/stream",
+    "genre":"Various"
+  },
+  {
+    "name":"42fm radio station",
+    "url": "http://listen.42fm.ru:8000/stealkill",
+    "genre":"Rock"
+  },
+  {
+    "name":"Jazz Radio",
+    "url": "http://pstnet7.shoutcastnet.com:10060/stream",
+    "genre":"Jazz"
+  },
+  {
+    "name":"Bluesway Online Radio",
+    "url": "http://everest.streams.ovh:1280/stream",
+    "genre":"Jazz"
+  },
+  {
+    "name":"American Road Radio",
+    "url": "http://c5.radioboss.fm:8224/autodj",
+    "genre":"Jazz"
+  },
+  {
+    "name":"Smooth Jazz Relax",
+    "url": "http://vip2.fastcast4u.com:5117/1",
+    "genre":"Jazz"
+  },
+  {
+    "name":"SITRERADIO",
+    "url": "http://tv.radiohosting.online:8286/stream",
+    "genre":"Classics"
+  },
+  {
+    "name":"Precious Radio Dream",
+    "url": "http://preciousradio.net:8028/autodj",
+    "genre":"Classics"
+  },
+  {
+    "name":"Всесоюзное радио онлайн",
+    "url": "http://stream.cassiopeia-station.ru:1110/stream",
+    "genre":"Retro"
+  },
+  {
+    "name":"Radiominor.ru - Indie Rock Channel",
+    "url": "http://radiominor.ru:8000/radiominor_ru_indie.mp3",
+    "genre":"Rock"
+  },
+  {
+    "name":"Radiogora.ru",
+    "url": "http://listen.radiogora.ru:8800/etc320",
+    "genre":"Electronic"
+  },
+  {
+    "name":"Арифулин FM",
+    "url": "http://stream.cassiopeia-station.ru:1290/stream",
+    "genre":"Retro"
+  },
+  {
+    "name":"Radio Moments",
+    "url": "http://radio-moments.ru:7359/type",
+    "genre":"Electronic"
+  },
+  {
+    "name":"Правильное радио",
+    "url": "http://pravilnoeradio.ru:8000/pr_mpeg",
+    "genre":"Rock"
+  },
+  {
+    "name":"Radio Valbelluna",
+    "url": "http://str01.fluidstream.net:80/rvb.mp3",
+    "genre":"Disco"
+  },
+  {
+    "name":"FunClub Nostalgie",
+    "url": "http://webradio.bibzer.com:8000/Nostalgie",
+    "genre":"Retro"
+  },
+  {
+    "name":"Instrumentals Forever",
+    "url": "http://quincy.torontocast.com:1910/stream",
+    "genre":"Various"
+  }
+]

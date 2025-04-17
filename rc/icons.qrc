@@ -1,0 +1,8 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+<qresource prefix="icons">
+    <file alias="pause.png">icons/pause.png</file>
+    <file alias="start.png">icons/start.png</file>
+    <file alias="INetRadio.png">icons/INetRadio.png</file>
+</qresource>
+</RCC>

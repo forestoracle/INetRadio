@@ -1,0 +1,1 @@
+C:\projects\dev\python\INetRadio\venv\Scripts\python.exe INetRadio.py
