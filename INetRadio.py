@@ -81,6 +81,7 @@ class MainWindow(QMainWindow):
         self.button.setCheckable(True)
         self.button.released.connect(self.button_released)
         self.button.setIcon(self.iconStart)
+        self.button.setMaximumSize(QSize(100, 30))
         #self.button.setPalette(palette)
         layout3.addWidget(self.button)
 
@@ -95,6 +96,9 @@ class MainWindow(QMainWindow):
         self.cbGenres.setCurrentIndex(self.config.get("genre"))
         self.cbRadios.setCurrentIndex(self.config.get("radio"))
 
+        # Установка стиля по умолчанию
+        self.setStyleSheet(self.load_default_style())
+
     def set_statusbar_text(self):
         if self.button.isChecked():
             _preamble = "Playing: "
@@ -105,11 +109,11 @@ class MainWindow(QMainWindow):
     def button_released(self):
         if self.button.isChecked():
             self.player.play()
-            self.button.setText("Pause")
+            self.button.setText("Pa&use")
             self.button.setIcon(self.iconPause)
         else:
             self.player.pause()
-            self.button.setText("Play")
+            self.button.setText("Pl&ay")
             self.button.setIcon(self.iconStart)
 
         self.set_statusbar_text()
@@ -124,7 +128,14 @@ class MainWindow(QMainWindow):
     def load_radios(self):
         with open(os.path.join(self.basedir, 'radios.json')) as f:
             self.radios = json.load(f)
-            f.close()
+
+    def load_default_style(self) -> str:
+        """
+        Загрузка стиля по умолчанию
+        :return: Строка с CSS
+        """
+        with open(os.path.join(self.basedir, 'style.css')) as f:
+            return str(f.read())
 
     def filter_radios(self, genre: str) -> list:
         _filtered_radios = filter(lambda radio: radio.get("genre") == genre, self.radios)
@@ -161,7 +172,7 @@ class MainWindow(QMainWindow):
 
 app = QApplication(sys.argv)
 rc_icons.qInitResources()
-app.setStyle('windows')
+#app.setStyle('windows')
 window = MainWindow()
 window.show()
 app.exec()

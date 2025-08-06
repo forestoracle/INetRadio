@@ -18,17 +18,17 @@
     "name":"HearMe - Smooth Jazz",
     "url": "http://hearme.fm:8158/stream",
     "genre":"-Jazz"
-  },	
+  },    
   {
     "name":"HearMe - Soulful Blues",
     "url": "http://hearme.fm:8629/stream",
     "genre":"-Jazz"
-  },	
+  },    
   {
     "name":"HearMe - Blues Rock",
     "url": "http://hearme.fm:8640/stream",
     "genre":"Jazz"
-  },	
+  },    
   {
     "name":"HearMe - 80s Metal",
     "url": "http://hearme.fm:8564/stream",
@@ -163,5 +163,155 @@
     "name":"Instrumentals Forever",
     "url": "http://quincy.torontocast.com:1910/stream",
     "genre":"Various"
+  },
+  {
+    "name":"RFC Radio aac+",
+    "url": "http://lyra.shoutca.st:8151/rfcaacHD_autodj",
+    "genre":"Retro"
+  },
+  {
+    "name":"Manizales Stereo",
+    "url": "http://emisora.manizalesstereo.com:8004/autodj",
+    "genre":"Retro"
+  },
+  {
+    "name":"Radio Sveta Nedelja",
+    "url": "http://ec2s.crolive.com.hr:2200/stream",
+    "genre":"Various"
+  },
+  {
+    "name":"Online Radio Himganga",
+    "url": "http://live.itech.host:8008/radio",
+    "genre":"Folk"
+  },
+  {
+    "name":"..:: Visper-Radio.com ::..",
+    "url": "http://78.46.65.254:8100/live.mp3",
+    "genre":"Folk"
+  },
+  {
+    "name":"Telecitta",
+    "url": "http://stream.wifi4all.it:8000/telecitta",
+    "genre":"Folk"
+  },
+  {
+    "name":"COOL radio | Serbia",
+    "url": "http://live.coolradio.rs:80/coolaac",
+    "genre":"Folk"
+  },
+  {
+    "name":"Drentsepiraten - Piraten Folk Nederlands Hollands",
+    "url": "http://server1.streamgigant.nl:19214/drentsepiraten192",
+    "genre":"Folk"
+  },
+  {
+    "name":"Online Radio - Toronto Cast",
+    "url": "http://quincy.torontocast.com:2150/stream",
+    "genre":"Folk"
+  },
+  {
+    "name":"Radiominor.ru - Russian Rock Channel",
+    "url": "http://radiominor.ru:8000/radiominor_ru_rurock.mp3",
+    "genre":"Rock"
+  },
+  {
+    "name":"RADIO BALLA BALLA",
+    "url": "http://ice09.fluidstream.net:80/ballaballa.mp3",
+    "genre":"Folk"
+  },
+  {
+    "name":"IRISH PUB RADIO",
+    "url": "http://solid24.streamupsolutions.com:8026/live",
+    "genre":"Folk"
+  },
+  {
+    "name":"Pegasus 106 fm",
+    "url": "http://168.119.74.185:9412/stream",
+    "genre":"Folk"
+  },
+  {
+    "name":"Radio Trad Grand'Est",
+    "url": "http://ecmanager3.pro-fhi.net:2130/stream",
+    "genre":"Folk"
+  },
+  {
+    "name":"Public Domain Swiss Schlager",
+    "url": "http://relay.publicdomainradio.org:80/swiss_schlager.mp3",
+    "genre":"Folk"
+  },
+  {
+    "name":"ROSSINI SURF RADIO",
+    "url": "http://ec2.yesstreaming.net:1170/stream",
+    "genre":"Folk",
+    "comment": "Indie, Soft Rock"
+  },
+  {
+    "name":"Culture Radio 105.7 FM",
+    "url": "http://ec4.yesstreaming.net:1550/stream",
+    "genre":"Folk"
+  },
+  {
+    "name":"MEX RADIO MULATOS",
+    "url": "http://stream.mexradio.hu:18008/stream",
+    "genre":"Folk"
+  },
+  {
+    "name":"Indie 98",
+    "url": "http://indie.dyndns.tv:34100/indie98",
+    "genre":"Folk"
+  },
+  {
+    "name":"Fantasy Italo Radio",
+    "url": "http://italo.live-streams.nl:80/fantasy",
+    "genre":"Disco"
+  },
+  {
+    "name":"100% MUSIQUE CELTIQUE",
+    "url": "http://manager6.streamradio.fr:1240/stream",
+    "genre":"Folk"
+  },
+  {
+    "name":"CGM UK DemoScene Radio",
+    "url": "http://lmp.d2g.com:8050/stream",
+    "genre":"Electronic"
+  },
+  {
+    "name":"AceRadio - The Awesome 80s Channel",
+    "url": "http://ais-edge66-ams02.cdnstream.com:80/1009_a080sfm128k",
+    "genre":"Oldies"
+  },
+  {
+    "name":"Радио Эрмитаж",
+    "url": "https://hermitage.hostingradio.ru/hermitage128.mp3",
+    "genre":"Российские станции"
+  },
+  {
+    "name":"101.ru СССР 30-50",
+    "url": "http://pub0302.101.ru:8000/stream/pro/aac/64/46",
+    "genre":"Российские станции"
+  },
+  {
+    "name":"101.ru СССР 50-70",
+    "url": "http://pub0302.101.ru:8000/stream/pro/aac/64/47",
+    "genre":"Российские станции"
+  },
+  {
+    "name":"Радио Культура",
+    "url": "http://icecast.vgtrk.cdnvideo.ru/kulturafm",
+    "genre":"Российские станции"
+  },
+  {
+    "name":"Радио Классик",
+    "url": "http://jfm1.hostingradio.ru:14536/rcstream.mp3",
+    "genre":"Российские станции"
+  },
+  {
+    "name":"Радио Орфей",
+    "url": "https://orfeyfm.hostingradio.ru:8034/orfeyfm128.mp3",
+    "genre":"Российские станции"
   }
+
+
+     
+
 ]
