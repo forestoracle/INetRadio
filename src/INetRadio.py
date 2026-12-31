@@ -1,7 +1,9 @@
 import json
+import logging
 import os
 import sys
 from collections import deque
+from logging.handlers import RotatingFileHandler
 
 import rc_icons  # Иконки (регистрация ресурсов Qt происходит при импорте модуля)
 from radios_dialog import RadiosDialog
@@ -31,10 +33,50 @@ from PySide6.QtWidgets import (
     QComboBox,
     QSlider,
     QStatusBar,
-    QMessageBox,
     QSystemTrayIcon,
     QDialog,
     QMenu)
+
+# Журнал работы приложения: пишется рядом с приложением (см. setup_logging)
+LOGGER_NAME = "INetRadio"
+LOG_FILENAME = "INetRadio.log"
+logger = logging.getLogger(LOGGER_NAME)
+
+
+def get_app_dirs():
+    """
+    Каталоги приложения: (resdir, appdir).
+    В сборке PyInstaller ресурсы лежат во временном каталоге _MEIPASS,
+    а конфиг и журнал пишутся рядом с исполняемым файлом.
+    """
+    if getattr(sys, "frozen", False):
+        resdir = getattr(sys, "_MEIPASS", os.path.dirname(sys.executable))
+        appdir = os.path.dirname(sys.executable)
+    else:
+        resdir = os.path.dirname(os.path.abspath(__file__))
+        appdir = resdir
+    return resdir, appdir
+
+
+def setup_logging(appdir: str) -> logging.Logger:
+    """Настройка журнала: файл рядом с приложением (с ротацией) и stderr, если он есть."""
+    logger.setLevel(logging.INFO)
+    if logger.handlers:
+        return logger
+    fmt = logging.Formatter("%(asctime)s %(levelname)s %(message)s", "%Y-%m-%d %H:%M:%S")
+    try:
+        file_handler = RotatingFileHandler(os.path.join(appdir, LOG_FILENAME),
+                                           maxBytes=512 * 1024, backupCount=2,
+                                           encoding="utf-8")
+        file_handler.setFormatter(fmt)
+        logger.addHandler(file_handler)
+    except OSError as exc:  # например, каталог приложения только для чтения
+        logger.warning("Не удалось открыть журнал %s: %s", LOG_FILENAME, exc)
+    if sys.stderr is not None:  # в оконной сборке stderr может отсутствовать
+        stream_handler = logging.StreamHandler()
+        stream_handler.setFormatter(fmt)
+        logger.addHandler(stream_handler)
+    return logger
 
 
 class MainWindow(QMainWindow):
@@ -46,6 +88,9 @@ class MainWindow(QMainWindow):
     MAX_RECONNECT_ATTEMPTS = 10
     MAX_RECONNECT_DELAY = 30  # секунд
     HISTORY_LIMIT = 15
+
+    # Файл стиля по умолчанию; переопределяется ключом "style" в config.json
+    DEFAULT_STYLE = "style.css"
 
     # Предельный объём очереди аудио-буфера эквалайзера (секунды):
     # плеер декодирует с опережением, лишнее отбрасываем, чтобы не отстать от эфира
@@ -64,16 +109,13 @@ class MainWindow(QMainWindow):
         self.config = {}
         self.radios = []
         self.genres = []
+        self.styleFile = self.DEFAULT_STYLE  # текущий файл стиля (ключ "style")
         self._loading = True  # пока True — не пишем в историю (инициализация)
+        self._radiosByGenre = None  # кэш станций по жанрам (см. filter_radios)
+        self._bitrate = 0  # битрейт текущего потока, бит/с (из метаданных)
 
-        # Пути к данным. В сборке PyInstaller ресурсы лежат во временном каталоге
-        # _MEIPASS, а конфиг нужно писать рядом с исполняемым файлом.
-        if getattr(sys, 'frozen', False):
-            self.resdir = getattr(sys, '_MEIPASS', os.path.dirname(sys.executable))
-            self.appdir = os.path.dirname(sys.executable)
-        else:
-            self.resdir = os.path.dirname(os.path.abspath(__file__))
-            self.appdir = self.resdir
+        # Пути к данным: ресурсы (read-only) и каталог приложения (для записи)
+        self.resdir, self.appdir = get_app_dirs()
 
         self.iconPause = QIcon(":/icons/pause.png")
         self.iconStart = QIcon(":/icons/start.png")
@@ -240,8 +282,8 @@ class MainWindow(QMainWindow):
         self.restore_state()
         self._set_equalizer_active(self.eq.enabled)
 
-        # Установка стиля по умолчанию
-        self.setStyleSheet(self.load_default_style())
+        # Установка стиля: файл берётся из config.json (ключ "style")
+        self.setStyleSheet(self.load_style())
 
         # Инициализация трей-иконки (сворачивание в трей и меню управления)
         self._quitting = False
@@ -400,7 +442,7 @@ class MainWindow(QMainWindow):
     # --- Метаданные трека ----------------------------------------------------
 
     def meta_changed(self):
-        """Обновление строки с текущей композицией из метаданных потока."""
+        """Обновление строки с текущей композицией и подсказки с URL/битрейтом."""
         md = self.player.metaData()
         title = md.stringValue(QMediaMetaData.Key.Title) or ""
         artist = (md.stringValue(QMediaMetaData.Key.ContributingArtist)
@@ -410,6 +452,26 @@ class MainWindow(QMainWindow):
             self.labelTrack.setText(f"{artist} — {title}")
         else:
             self.labelTrack.setText(title or artist)
+        self._update_bitrate(md)
+
+    def _update_bitrate(self, meta_data):
+        """Битрейт потока из метаданных (бит/с -> кбит/с) для подсказки с URL."""
+        value = meta_data.value(QMediaMetaData.Key.AudioBitRate)
+        bitrate = int(value) if isinstance(value, (int, float)) and value > 0 else 0
+        if bitrate != self._bitrate:
+            self._bitrate = bitrate
+            self._update_url_tooltip()
+
+    def _update_url_tooltip(self):
+        """Подсказка к списку станций и окну: URL потока и битрейт (если известен)."""
+        url = self.cbRadios.itemData(self.cbRadios.currentIndex())
+        if not url:
+            return
+        text = url
+        if self._bitrate > 0:
+            text += f"\nБитрейт: {round(self._bitrate / 1000)} кбит/с"
+        self.cbRadios.setToolTip(text)
+        self.setToolTip(text)
 
     # --- Управление воспроизведением ----------------------------------------
 
@@ -600,6 +662,7 @@ class MainWindow(QMainWindow):
 
     def radio_changed(self):
         self._reset_audio_pipeline()  # станция сменилась — сбрасываем очередь и фильтры
+        self._bitrate = 0  # битрейт придёт из метаданных нового потока
         url = self.cbRadios.itemData(self.cbRadios.currentIndex())
         if url:
             self.player.setSource(QUrl(url))
@@ -613,12 +676,11 @@ class MainWindow(QMainWindow):
         self._update_availability_label()
         if self.button.isChecked():
             self.player.play()
-        # Название станции в заголовке окна и URL в подсказке
+        # Название станции в заголовке окна и URL (с битрейтом) в подсказке
         name = self.cbRadios.currentText()
         self.setWindowTitle(f"{name} — {self.title}" if name else self.title)
         if url:
-            self.cbRadios.setToolTip(url)
-            self.setToolTip(url)
+            self._update_url_tooltip()
         self.set_statusbar_text()
 
     # --- Управление списком станций (radios.json) ----------------------------
@@ -629,6 +691,7 @@ class MainWindow(QMainWindow):
         if dialog.exec() != QDialog.DialogCode.Accepted:
             return
         self.radios = dialog.stations()
+        self._radiosByGenre = None  # список изменился — сбрасываем кэш фильтра
         self._write_json('radios.json', self.radios)
         self._sync_genres()
         self._refresh_stations()
@@ -844,6 +907,34 @@ class MainWindow(QMainWindow):
 
     # --- Загрузка данных -----------------------------------------------------
 
+    @staticmethod
+    def is_valid_station(radio) -> bool:
+        """Проверка записи станции: словарь с непустыми name и genre
+        и корректным URL (http/https с адресом сервера)."""
+        if not isinstance(radio, dict):
+            return False
+        name = radio.get("name")
+        url = radio.get("url")
+        genre = radio.get("genre")
+        if not isinstance(name, str) or not name.strip():
+            return False
+        if not isinstance(genre, str) or not genre.strip():
+            return False
+        if not isinstance(url, str):
+            return False
+        parsed = QUrl(url.strip())
+        return parsed.scheme().lower() in ("http", "https") and bool(parsed.host())
+
+    def _notify_error(self, message: str, detail=None):
+        """Сообщение об ошибке: подробности в журнал, кратко — в строку состояния.
+
+        Модальные окна для ошибок загрузки/сохранения не используем, чтобы
+        не мешать при старте программы (см. docs/plans.md, «Логирование»).
+        """
+        text = f"{message}: {detail}" if detail else message
+        logger.error(text)
+        self.statusBar().showMessage(text.replace("\n", " "), 10000)
+
     def _data_paths(self, filename) -> list:
         """
         Пути поиска файлов данных: сначала рядом с приложением
@@ -873,8 +964,7 @@ class MainWindow(QMainWindow):
             with open(path, "w", encoding='utf-8') as f:
                 json.dump(data, f, ensure_ascii=False, indent=2)
         except OSError as exc:
-            QMessageBox.warning(self, self.title,
-                                f"Не удалось сохранить {filename}:\n{exc}")
+            self._notify_error(f"Не удалось сохранить {filename}", exc)
             return False
         return True
 
@@ -896,41 +986,97 @@ class MainWindow(QMainWindow):
     def load_genres(self):
         _genres, error = self._read_json('genres.json')
         if error is not None:
-            QMessageBox.warning(self, self.title,
-                                f"Не удалось загрузить genres.json:\n{error}")
+            self._notify_error("Не удалось загрузить genres.json", error)
         self.genres = _genres if isinstance(_genres, list) else []
         self._fill_genres()
         self.genre_changed()
 
     def load_radios(self):
+        """Загрузка списка станций; битые записи пропускаются с предупреждением."""
         _radios, error = self._read_json('radios.json')
         if error is not None:
-            QMessageBox.warning(self, self.title,
-                                f"Не удалось загрузить radios.json:\n{error}")
-        self.radios = _radios if isinstance(_radios, list) else []
+            self._notify_error("Не удалось загрузить radios.json", error)
+        stations = _radios if isinstance(_radios, list) else []
 
-    def load_default_style(self) -> str:
+        valid, skipped = [], []
+        for radio in stations:
+            if self.is_valid_station(radio):
+                valid.append(radio)
+            else:
+                skipped.append(radio)
+
+        if skipped:
+            names = ", ".join(
+                str(radio.get("name") if isinstance(radio, dict) else radio)[:40]
+                for radio in skipped[:5])
+            message = (f"radios.json: пропущено некорректных записей — {len(skipped)} "
+                       f"(нужны name, genre и URL http/https): {names}")
+            logger.warning(message)
+            self.statusBar().showMessage(message, 15000)
+
+        logger.info("Станций загружено: %d, пропущено: %d", len(valid), len(skipped))
+        self.radios = valid
+        self._radiosByGenre = None  # список изменился — сбрасываем кэш фильтра
+
+    def load_style(self) -> str:
         """
-        Загрузка стиля по умолчанию
+        Загрузка стиля (CSS). Файл задаётся ключом "style" в config.json:
+        относительное имя ищется рядом с приложением, затем в каталоге ресурсов;
+        можно указать и полный путь. Если файл не найден — берётся style.css.
         :return: Строка с CSS
         """
-        try:
-            with open(os.path.join(self.resdir, 'style.css'), encoding='utf-8') as f:
-                return f.read()
-        except OSError:
-            return ""
+        name = self.config.get("style")
+        name = name.strip() if isinstance(name, str) else ""
+        if not name:
+            name = self.DEFAULT_STYLE
+
+        css = self._read_style(name)
+        if css is not None:
+            self.styleFile = name
+            return css
+
+        # Файл из конфига не найден — откат на стиль по умолчанию
+        if name != self.DEFAULT_STYLE:
+            self.statusBar().showMessage(
+                f"Файл стиля «{name}» не найден или не читается — "
+                f"используется {self.DEFAULT_STYLE}", 8000)
+        self.styleFile = self.DEFAULT_STYLE
+        css = self._read_style(self.DEFAULT_STYLE)
+        return css if css is not None else ""
+
+    def _read_style(self, name):
+        """Чтение CSS-файла: полный путь как есть, иначе поиск в appdir и resdir."""
+        paths = [name] if os.path.isabs(name) else self._data_paths(name)
+        for path in paths:
+            try:
+                with open(path, encoding='utf-8') as f:
+                    return f.read()
+            except (OSError, ValueError):
+                continue
+        return None
 
     def filter_radios(self, genre: str) -> list:
-        _filtered_radios = filter(lambda radio: radio.get("genre") == genre, self.radios)
-        return list(_filtered_radios)
+        """Станции выбранного жанра (из кэша индекса по жанрам)."""
+        if self._radiosByGenre is None:
+            self._index_radios()
+        return list(self._radiosByGenre.get(genre, []))
+
+    def _index_radios(self):
+        """Индекс станций по жанрам: строится один раз, сбрасывается при правке списка."""
+        index = {}
+        for radio in self.radios:
+            index.setdefault(radio.get("genre"), []).append(radio)
+        self._radiosByGenre = index
 
     def restore_state(self):
         """Восстановление выбранных жанра и станции из конфига (по имени)."""
         genre = self.config.get("genre")
-        if genre:
-            idx = self.cbGenres.findText(genre)
-            if idx >= 0:
-                self.cbGenres.setCurrentIndex(idx)
+        index = self.cbGenres.findText(genre) if genre else -1
+        if index >= 0:
+            self.cbGenres.setCurrentIndex(index)
+        else:
+            # В конфиге жанра нет (или он не найден) — берём первый непустой
+            self._select_filled_genre()
 
         radio = self.config.get("radio")
         if radio:
@@ -948,23 +1094,29 @@ class MainWindow(QMainWindow):
         self.config["genre"] = self.cbGenres.currentText()
         self.config["radio"] = self.cbRadios.currentText()
         self.config["volume"] = self.sliderVolume.value()
+        self.config["style"] = self.styleFile
         self.config["stats"] = self._get_stats()
         self.config["equalizer"] = self.eq.settings()
         try:
             with open(os.path.join(self.appdir, 'config.json'), "w", encoding='utf-8') as f:
                 json.dump(self.config, f, ensure_ascii=False, indent=1)
         except OSError as exc:
-            QMessageBox.warning(self, self.title, f"Не удалось сохранить config.json:\n{exc}")
+            self._notify_error("Не удалось сохранить config.json", exc)
 
     def load_config(self):
+        """Чтение настроек: config.json рядом с приложением, затем в ресурсах,
+        затем шаблон config.default.json."""
         for path in (os.path.join(self.appdir, 'config.json'),
-                     os.path.join(self.resdir, 'config.json')):
+                     os.path.join(self.resdir, 'config.json'),
+                     os.path.join(self.resdir, 'config.default.json')):
             try:
                 with open(path, encoding='utf-8') as f:
                     self.config = json.load(f)
+                logger.info("Настройки загружены из %s", path)
                 return
             except (OSError, ValueError):
                 continue
+        logger.info("Файл настроек не найден — используются значения по умолчанию")
         self.config = {}
 
     def changeEvent(self, event):
@@ -1000,10 +1152,16 @@ class MainWindow(QMainWindow):
 
 
 def main():
+    # Журнал настраивается до создания окна: ошибки загрузки данных попадут в файл
+    _, appdir = get_app_dirs()
+    setup_logging(appdir)
+    logger.info("Запуск INetRadio, каталог приложения: %s", appdir)
     app = QApplication(sys.argv)
     window = MainWindow()
     window.show()
-    return app.exec()
+    exit_code = app.exec()
+    logger.info("Завершение работы, код: %s", exit_code)
+    return exit_code
 
 
 if __name__ == "__main__":

@@ -6,7 +6,15 @@ RadiosDialog  — список станций: поиск, фильтр по ж�
 """
 
 from PySide6.QtCore import QSize, QUrl, Qt
-from PySide6.QtGui import QKeySequence, QShortcut
+from PySide6.QtGui import (
+    QAction,
+    QColor,
+    QIcon,
+    QKeySequence,
+    QPainter,
+    QPen,
+    QPixmap,
+    QShortcut)
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QComboBox,
@@ -137,9 +145,19 @@ class RadiosDialog(QDialog):
 
         # Фильтры: жанр и поиск по названию/URL
         self.editFilter = QLineEdit()
-        self.editFilter.setClearButtonEnabled(True)
         self.editFilter.setPlaceholderText("Поиск по названию или URL…")
         self.editFilter.textChanged.connect(self.fill_table)
+        # Кнопка очистки — своя (QAction с нарисованным крестиком): штатная
+        # setClearButtonEnabled рисуется системной темой и в тёмной теме
+        # выглядит тёмным квадратом с неразличимым крестиком
+        self.clearFilterAction = QAction(self._clear_icon(), "Очистить", self.editFilter)
+        self.clearFilterAction.setToolTip("Очистить строку поиска")
+        self.clearFilterAction.triggered.connect(self.editFilter.clear)
+        self.editFilter.addAction(self.clearFilterAction,
+                                  QLineEdit.ActionPosition.TrailingPosition)
+        self.editFilter.textChanged.connect(
+            lambda text: self.clearFilterAction.setVisible(bool(text)))
+        self.clearFilterAction.setVisible(False)
 
         self.cbFilterGenre = QComboBox()
         self.cbFilterGenre.currentIndexChanged.connect(self.fill_table)
@@ -215,6 +233,23 @@ class RadiosDialog(QDialog):
         self.fill_table()
 
     # --- Внутренние помощники -----------------------------------------------
+
+    @staticmethod
+    def _clear_icon() -> QIcon:
+        """Крестик «×» для кнопки очистки строки поиска.
+
+        Рисуем в коде, а не берём из системной темы: в тёмной теме штатный
+        значок QLineEdit получается тёмным на тёмном и не читается.
+        """
+        pixmap = QPixmap(16, 16)
+        pixmap.fill(Qt.GlobalColor.transparent)
+        painter = QPainter(pixmap)
+        painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+        painter.setPen(QPen(QColor("darkblue"), 2))
+        painter.drawLine(4, 4, 12, 12)
+        painter.drawLine(12, 4, 4, 12)
+        painter.end()
+        return QIcon(pixmap)
 
     def _all_genres(self) -> list:
         """Все известные жанры: из genres.json и из текущего списка станций."""

@@ -1,58 +1,267 @@
-QLabel, 
-QMainWindow {border-color: red;
-            background-color: silver;
-            font-weight:bold;
-            font-size:13px; 
-            font-family: Courier New;
+/*
+ * Оформление интерфейса INetRadio (Qt Style Sheets).
+ *
+ * Файл подключается в MainWindow.load_style(): имя файла берётся из config.json
+ * (ключ "style", по умолчанию style.css) и применяется ко всему приложению:
+ * главное окно, трей-меню, диалоги и QMessageBox.
+ *
+ * Палитра: silver — фон, darkblue — кнопки и «пройденная» часть ползунков,
+ * darkred — наведение/выделение, darkcyan — списки, yellow — текст кнопок
+ * и бегунки ползунков, black — обычный текст.
+ */
+
+/* === Фон и шрифт ========================================================== */
+
+/* QLabel — подписи «Genre»/«Radio»/«Volume», строка с названием трека,
+   индикаторы состояния и доступности, подписи в диалогах, текст QMessageBox.
+   QMainWindow — фон главного окна (дочерние виджеты без собственного фона
+   его «просвечивают», поэтому фон окна задаётся здесь). */
+QLabel,
+QMainWindow {
+    background-color: silver;
+    color: black;
+    font-family: "Courier New";
+    font-weight: bold;
+    font-size: 13px;
 }
- 
 
-
-QStatusBar {border-color: red;
-            background-color: silver;
-            font-weight:bold;
-            font-size:13px; 
-            font-family: Courier New;
+/* Строка состояния главного окна: адрес потока и сообщения об ошибках. */
+QStatusBar {
+    background-color: silver;
+    color: black;
+    font-family: "Courier New";
+    font-weight: bold;
+    font-size: 13px;
 }
 
+/* Все диалоги приложения: управление станциями (radios_dialog), эквалайзер
+   (equalizer_dialog), а также системные QMessageBox. */
 QDialog {
     background-color: silver;
-    font-family: Courier New;
+    font-family: "Courier New";
     font-size: 13px;
 }
 
-QLabel {
-    color:black;
-}
+/* === Кнопки =============================================================== */
 
+/* Кнопки главного окна (★ избранное, «/» переключение станций, ▶/⏸,
+   ■ стоп, ⚙ станции, EQ), кнопки диалогов («Добавить», «Изменить», «Удалить»,
+   «Сброс», «Сохранить», «Отмена», «Закрыть») и кнопки QMessageBox.
+   Стиль убирает рамки и отступы, поэтому минимальные размеры кнопок
+   задаются в коде (setMinimumSize / setFixedSize). */
 QPushButton {
     background-color: darkblue;
-        border: none;
+    border: none;
+    color: yellow;
+    font-family: "Courier New";
+    font-weight: bold;
     font-size: 13px;
-        font-family: Courier New;
-        font-weight: bold;
-        color: yellow;
 }
 
-QPushButton:hover{
-  background-color: darkred;
-  border:none;
-} 
+/* Курсор наведён на кнопку. */
+QPushButton:hover {
+    background-color: darkred;
+}
 
+/* Кнопка нажата — короткий визуальный отклик. */
+QPushButton:pressed {
+    background-color: #000055;
+}
+
+/* «Залипающие» кнопки (checkable): ★ — станция в избранном,
+   ▶/⏸ — воспроизведение включено. */
+QPushButton:checked {
+    background-color: darkred;
+}
+
+/* Недоступная кнопка: например, «Изменить»/«Удалить» в диалоге станций,
+   пока в таблице не выбрана строка. */
+QPushButton:disabled {
+    background-color: #666666;
+    color: #b0b0b0;
+}
+
+/* === Выпадающие списки ==================================================== */
+
+/* Списки жанров и станций в главном окне (cbGenres, cbRadios), выбор жанра
+   в диалоге станции, фильтр по жанру и список пресетов эквалайзера. */
 QComboBox {
     background-color: darkcyan;
-        border: none;
+    border: none;
+    color: white;
+    font-family: "Courier New";
+    font-weight: bold;
     font-size: 13px;
-        font-family: Courier New;
-        font-weight: bold;
-        color: white;
 }
 
+/* Раскрытый список (popup) под QComboBox: по умолчанию он белый —
+   приводим к палитре. Правило действует и для редактируемого списка жанров. */
+QComboBox QAbstractItemView {
+    background-color: darkcyan;
+    border: none;
+    color: white;
+    selection-background-color: darkred;
+    selection-color: yellow;
+}
+
+/* Стрелка раскрытия у QComboBox не переопределяется — её рисует системный
+   стиль (на тёмном фоне darkcyan она светлая и видна). */
+
+/* === Поля ввода =========================================================== */
+
+/* Поля «Название» и «URL» в диалоге станции, строка поиска в диалоге
+   управления станциями. Без этого правила поля рисуются системной темой
+   (в тёмной теме Windows — с тёмным фоном). */
+QLineEdit {
+    background-color: white;
+    color: black;
+    border: 2px solid darkblue;
+    font-family: "Courier New";
+    font-weight: bold;
+    font-size: 13px;
+    padding: 0px 4px;
+}
+
+/* Поле ввода внутри редактируемого списка жанров (QComboBox.setEditable):
+   фон и текст как у самого списка, иначе белое поле «выпадает» из его вида. */
+QComboBox QLineEdit {
+    background-color: darkcyan;
+    color: white;
+    border: none;
+    padding: 0px;
+}
+
+/* Кнопка очистки в строке поиска (крестик «×» справа). Внутри QLineEdit это
+   QToolButton, и без правила он рисуется системной темой — тёмным квадратом
+   с тёмным крестиком, который не разглядеть. */
+QLineEdit QToolButton {
+    background-color: silver;
+    border: none;
+    padding: 0px;
+}
+
+QLineEdit QToolButton:hover {
+    background-color: #a8a8a8;
+}
+
+/* === Таблица станций (диалог управления станциями) ======================== */
+
+/* Тело таблицы: белый фон, тёмный текст, выделенная строка — в палитре. */
+QTableWidget {
+    background-color: white;
+    color: black;
+    gridline-color: silver;
+    selection-background-color: darkred;
+    selection-color: yellow;
+    border: 2px solid darkblue;
+    font-family: "Courier New";
+    font-weight: bold;
+    font-size: 13px;
+}
+
+/* Заголовки столбцов «Название / URL / Жанр» (вертикальный заголовок скрыт). */
+QHeaderView::section {
+    background-color: darkblue;
+    color: yellow;
+    border: none;
+    border-right: 1px solid silver;
+    padding: 4px 6px;
+    font-family: "Courier New";
+    font-weight: bold;
+    font-size: 13px;
+}
+
+/* Пустой уголок таблицы (кнопка «выделить всё» у скрытого вертикального
+   заголовка) — в цвет заголовков. */
+QTableCornerButton::section {
+    background-color: darkblue;
+    border: none;
+}
+
+/* === Полосы прокрутки ===================================================== */
+
+/* Появляются, когда станций больше, чем помещается в таблице, или длинный
+   список не влезает в раскрытый QComboBox. Рисуем только бегунок — без
+   стрелок, в палитре приложения. */
+QScrollBar:vertical {
+    background-color: silver;
+    border: none;
+    width: 14px;
+    margin: 0px;
+}
+
+QScrollBar::handle:vertical {
+    background-color: darkblue;
+    border: none;
+    min-height: 24px;
+    margin: 2px;
+}
+
+QScrollBar::handle:vertical:hover {
+    background-color: darkred;
+}
+
+QScrollBar:horizontal {
+    background-color: silver;
+    border: none;
+    height: 14px;
+    margin: 0px;
+}
+
+QScrollBar::handle:horizontal {
+    background-color: darkblue;
+    border: none;
+    min-width: 24px;
+    margin: 2px;
+}
+
+QScrollBar::handle:horizontal:hover {
+    background-color: darkred;
+}
+
+/* Стрелки на концах полосы не рисуем. */
+QScrollBar::add-line:vertical,
+QScrollBar::sub-line:vertical,
+QScrollBar::add-line:horizontal,
+QScrollBar::sub-line:horizontal {
+    width: 0px;
+    height: 0px;
+    border: none;
+    background: none;
+}
+
+/* Пространство по сторонам бегунка — без заливки. */
+QScrollBar::add-page:vertical,
+QScrollBar::sub-page:vertical,
+QScrollBar::add-page:horizontal,
+QScrollBar::sub-page:horizontal {
+    background: none;
+}
+
+/* === Подсказки ============================================================ */
+
+/* Всплывающие подсказки (URL станции, расшифровка доступности, кнопки):
+   в системной тёмной теме они тёмные — приводим к палитре приложения. */
+QToolTip {
+    background-color: silver;
+    color: black;
+    border: 1px solid darkblue;
+    padding: 2px 4px;
+    font-family: "Courier New";
+    font-size: 13px;
+}
+
+/* === Ползунки ============================================================= */
+
+/* Громкость в главном окне (горизонтальный) и полосы эквалайзера
+   Bass / Mid / Treble в диалоге эквалайзера (вертикальные). */
 QSlider {
     background-color: silver;
-        border: none;
+    border: none;
 }
 
+/* Размеры задаются по отдельности: общий height сломал бы вертикальные
+   ползунки эквалайзера, а width — горизонтальный ползунок громкости. */
 QSlider:horizontal {
     height: 20px;
 }
@@ -61,20 +270,26 @@ QSlider:vertical {
     width: 24px;
 }
 
+/* Дорожка (желоб) ползунка. */
 QSlider::groove:horizontal {
+    background-color: darkblue;
     border: none;
     height: 8px;
-    background-color: darkblue;
     margin: 0px;
 }
 
 QSlider::groove:vertical {
+    background-color: darkblue;
     border: none;
     width: 8px;
-    background-color: darkblue;
     margin: 0px;
 }
 
+/* Заливка «пройденной» части дорожки.
+   У горизонтального ползунка sub-page — слева от бегунка («пройдено»),
+   add-page — справа. У вертикального Qt считает sub-page верхнюю часть
+   (выше бегунка), а add-page — нижнюю, поэтому цвета здесь противоположны:
+   «пройденная» часть (darkblue) у вертикального ползунка находится снизу. */
 QSlider::sub-page:horizontal {
     background-color: darkblue;
     height: 8px;
@@ -88,17 +303,18 @@ QSlider::add-page:horizontal {
 }
 
 QSlider::sub-page:vertical {
-    background-color: darkblue;
-    width: 8px;
-    margin: 0px;
-}
-
-QSlider::add-page:vertical {
     background-color: darkred;
     width: 8px;
     margin: 0px;
 }
 
+QSlider::add-page:vertical {
+    background-color: darkblue;
+    width: 8px;
+    margin: 0px;
+}
+
+/* Бегунок горизонтального ползунка (громкость): 12x16 px. */
 QSlider::handle:horizontal {
     background-color: yellow;
     border: none;
@@ -110,6 +326,8 @@ QSlider::handle:horizontal:hover {
     background-color: darkred;
 }
 
+/* Бегунок вертикального ползунка (полосы эквалайзера): 24x12 px,
+   отрицательные боковые отступы растягивают его на всю ширину дорожки. */
 QSlider::handle:vertical {
     background-color: yellow;
     border: none;
@@ -121,46 +339,81 @@ QSlider::handle:vertical:hover {
     background-color: darkred;
 }
 
+/* === Флажки =============================================================== */
+
+/* «Включить эквалайзер» в диалоге эквалайзера. */
 QCheckBox {
+    background-color: silver;
     color: black;
-        background-color: silver;
+    font-family: "Courier New";
     font-weight: bold;
     font-size: 13px;
-        font-family: Courier New;
 }
 
-QMenuBar {
-    color: yellow; 
-    background-color: darkblue;
-        font-weight:bold;
-        font-size:13px; 
-        font-family: Courier New;
-    border-color: gray;
-    border-width:5px;
-        /* border-style: solid, inset, outset, double*/
-        border-style: none;
+/* Квадратик-индикатор. Как только у флажка задан стиль, индикатор больше
+   не берётся из системной темы (в тёмной теме Windows он ярко-голубой),
+   поэтому рисуем его сами: белый квадрат с синей рамкой, включённый —
+   залит в цвет «активных» элементов (darkred, как checked у кнопок). */
+QCheckBox::indicator {
+    background-color: white;
+    border: 2px solid darkblue;
+    width: 14px;
+    height: 14px;
 }
 
-QMenuBar::item:selected {
-    color: yellow; 
+QCheckBox::indicator:hover {
+    border-color: darkred;
+}
+
+QCheckBox::indicator:checked {
     background-color: darkred;
+    border-color: darkred;
 }
 
-QMenu    {
-    color: darkblue; 
-    background-color: silver;
-        font-weight:bold;
-        font-size:13px; 
-        font-family: Courier New;
-    border-color: gray;
-    border-width:5px;
-        /* border-style: solid, inset, outset, double*/
-        border-bottom-style: solid;
-        border-right-style: solid;
-        border-left-style: none;
-        border-top-style: none;
+/* === Меню ================================================================= */
+
+/* Строка меню в приложении сейчас не используется — правило оставлено
+   на случай добавления QMenuBar. */
+QMenuBar {
+    background-color: darkblue;
+    border: none;
+    color: yellow;
+    font-family: "Courier New";
+    font-weight: bold;
+    font-size: 13px;
 }
+
+/* Пункт строки меню под курсором. */
+QMenuBar::item:selected {
+    background-color: darkred;
+    color: yellow;
+}
+
+/* Контекстное меню трей-иконки (QMenu) и любые всплывающие меню.
+   Рамка оставлена только снизу и справа — как «тень» у меню. */
+QMenu {
+    background-color: silver;
+    color: darkblue;
+    font-family: "Courier New";
+    font-weight: bold;
+    font-size: 13px;
+    border-color: gray;
+    border-width: 5px;
+    border-top-style: none;
+    border-left-style: none;
+    border-right-style: solid;
+    border-bottom-style: solid;
+}
+
+/* Пункт меню под курсором. */
 QMenu::item:selected {
-        background-color:darkred;
-        color: yellow;
+    background-color: darkred;
+    color: yellow;
+}
+
+/* Разделитель между группами пунктов трей-меню (menu.addSeparator()). */
+QMenu::separator {
+    background-color: gray;
+    height: 1px;
+    margin: 4px 8px;
 }

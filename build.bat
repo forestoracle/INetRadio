@@ -1,6 +1,6 @@
 REM
-REM  Сборка дистрибутива.
-REM  Готовый дистрибутив появится в каталоге dist.
+REM  пїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ.
+REM  пїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ dist.
 REM
 .\venv\Scripts\pyinstaller.exe ^
 --windowed ^
@@ -9,6 +9,7 @@ REM
 --add-data "src\genres.json:." ^
 --add-data "src\radios.json:." ^
 --add-data "src\config.json:." ^
+--add-data "src\config.default.json:." ^
 --add-data "src\style.css:." ^
 --optimize 2 ^
 -i .\src\rc\icons\headphone.ico ^

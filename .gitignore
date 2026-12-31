@@ -6,3 +6,5 @@ venv/*
 *.html
 __pycache__/
 *.pyc
+INetRadio.log
+INetRadio.log.*

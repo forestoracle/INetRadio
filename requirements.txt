@@ -1,0 +1,12 @@
+# Зависимости INetRadio (Windows, Python 3.13).
+# Установка в виртуальное окружение проекта (venv/ в корне репозитория):
+#   venv\Scripts\python.exe -m pip install -r requirements.txt
+
+# Плеер и интерфейс: QtCore, QtGui, QtWidgets, QtMultimedia.
+# Транзитивно ставит PySide6_Essentials, PySide6_Addons и shiboken6 тех же версий;
+# вместе с PySide6 ставится pyside6-rcc (перегенерация src/rc_icons.py).
+PySide6==6.8.2.1
+
+# Сборка дистрибутива (build.bat -> dist\INetRadio\INetRadio.exe).
+# Транзитивно ставит altgraph, pefile, pyinstaller-hooks-contrib и др.
+pyinstaller==6.11.1

@@ -5,7 +5,7 @@ a = Analysis(
     ['src\\INetRadio.py'],
     pathex=['src'],
     binaries=[],
-    datas=[('src\\genres.json', '.'), ('src\\radios.json', '.'), ('src\\config.json', '.'), ('src\\style.css', '.')],
+    datas=[('src\\genres.json', '.'), ('src\\radios.json', '.'), ('src\\config.json', '.'), ('src\\config.default.json', '.'), ('src\\style.css', '.')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
