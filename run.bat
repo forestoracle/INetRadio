@@ -1,1 +1,1 @@
-.\venv\Scripts\python.exe INetRadio.py
+.\venv\Scripts\python.exe src\INetRadio.py

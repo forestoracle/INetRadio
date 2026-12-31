@@ -2,10 +2,10 @@
 
 
 a = Analysis(
-    ['INetRadio.py'],
-    pathex=[],
+    ['src\\INetRadio.py'],
+    pathex=['src'],
     binaries=[],
-    datas=[('genres.json', '.'), ('radios.json', '.'), ('config.json', '.')],
+    datas=[('src\\genres.json', '.'), ('src\\radios.json', '.'), ('src\\config.json', '.'), ('src\\style.css', '.')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},
@@ -32,7 +32,7 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
-    icon=['rc\\icons\\headphone.ico'],
+    icon=['src\\rc\\icons\\headphone.ico'],
 )
 coll = COLLECT(
     exe,

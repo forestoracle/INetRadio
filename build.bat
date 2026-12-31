@@ -1,14 +1,15 @@
 REM
 REM  Сборка дистрибутива.
-REM  Смотри каталог distr после запуска.
+REM  Готовый дистрибутив появится в каталоге dist.
 REM
 .\venv\Scripts\pyinstaller.exe ^
 --windowed ^
 --noconfirm ^
---add-data "genres.json:." ^
---add-data "radios.json:." ^
---add-data "config.json:." ^
---add-data "style.css:." ^
+--paths src ^
+--add-data "src\genres.json:." ^
+--add-data "src\radios.json:." ^
+--add-data "src\config.json:." ^
+--add-data "src\style.css:." ^
 --optimize 2 ^
--i ./rc/icons/headphone.ico ^
-INetRadio.py
+-i .\src\rc\icons\headphone.ico ^
+src\INetRadio.py

@@ -1,0 +1,243 @@
+{
+ "genre": "Jazz",
+ "radio": "Alex - Best Lounge Music",
+ "volume": 14,
+ "favorites": [
+  "Acoustic Blues",
+  "SITRERADIO",
+  "Всесоюзное радио онлайн",
+  "Радио Эрмитаж"
+ ],
+ "history": [
+  "Alex - Best Lounge Music",
+  "CGM UK DemoScene Radio",
+  "Acoustic Blues",
+  "RFC Radio aac+",
+  "Manizales Stereo",
+  "FunClub Nostalgie",
+  "SITRERADIO",
+  "HearMe - Classical Violin",
+  "Сталинград",
+  "Всесоюзное радио онлайн",
+  "Радио Эрмитаж",
+  "Арифулин FM",
+  "101.ru СССР 30-50",
+  "Радио Орфей",
+  "Радио Культура"
+ ],
+ "stats": {
+  "Радио Орфей": {
+   "visits": 2,
+   "failures": 0
+  },
+  "Радио Эрмитаж": {
+   "visits": 4,
+   "failures": 0
+  },
+  "Радио Культура": {
+   "visits": 2,
+   "failures": 0
+  },
+  "Радио Классик": {
+   "visits": 2,
+   "failures": 4
+  },
+  "Fantasy Italo Radio": {
+   "visits": 1,
+   "failures": 0
+  },
+  "Orban": {
+   "visits": 1,
+   "failures": 0
+  },
+  "Radio Valbelluna": {
+   "visits": 1,
+   "failures": 0
+  },
+  "Европа+": {
+   "visits": 1,
+   "failures": 0
+  },
+  "CGM UK DemoScene Radio": {
+   "visits": 2,
+   "failures": 0
+  },
+  "Radio Moments": {
+   "visits": 1,
+   "failures": 0
+  },
+  "Radiogora.ru": {
+   "visits": 1,
+   "failures": 0
+  },
+  "..:: Visper-Radio.com ::..": {
+   "visits": 1,
+   "failures": 2
+  },
+  "100% MUSIQUE CELTIQUE": {
+   "visits": 1,
+   "failures": 2
+  },
+  "COOL radio | Serbia": {
+   "visits": 1,
+   "failures": 0
+  },
+  "Culture Radio 105.7 FM": {
+   "visits": 1,
+   "failures": 0
+  },
+  "Drentsepiraten - Piraten Folk Nederlands Hollands": {
+   "visits": 1,
+   "failures": 0
+  },
+  "IRISH PUB RADIO": {
+   "visits": 1,
+   "failures": 0
+  },
+  "Indie 98": {
+   "visits": 1,
+   "failures": 0
+  },
+  "MEX RADIO MULATOS": {
+   "visits": 2,
+   "failures": 4
+  },
+  "Online Radio - Toronto Cast": {
+   "visits": 2,
+   "failures": 0
+  },
+  "RADIO BALLA BALLA": {
+   "visits": 1,
+   "failures": 0
+  },
+  "Radio Trad Grand'Est": {
+   "visits": 1,
+   "failures": 0
+  },
+  "Telecitta": {
+   "visits": 1,
+   "failures": 0
+  },
+  "American Road Radio": {
+   "visits": 1,
+   "failures": 0
+  },
+  "Bluesway Online Radio": {
+   "visits": 1,
+   "failures": 0
+  },
+  "HearMe - Blues Rock": {
+   "visits": 1,
+   "failures": 2
+  },
+  "HearMe - Smooth Jazz": {
+   "visits": 1,
+   "failures": 2
+  },
+  "HearMe - Soulful Blues": {
+   "visits": 1,
+   "failures": 0
+  },
+  "Jazz Radio": {
+   "visits": 1,
+   "failures": 0
+  },
+  "Romantic Sax on radio Glafir": {
+   "visits": 1,
+   "failures": 2
+  },
+  "Smooth Jazz Relax": {
+   "visits": 1,
+   "failures": 2
+  },
+  "AceRadio - The Awesome 80s Channel": {
+   "visits": 1,
+   "failures": 0
+  },
+  "FunClub Nostalgie": {
+   "visits": 4,
+   "failures": 0
+  },
+  "Manizales Stereo": {
+   "visits": 3,
+   "failures": 0
+  },
+  "RFC Radio aac+": {
+   "visits": 3,
+   "failures": 0
+  },
+  "Арифулин FM": {
+   "visits": 3,
+   "failures": 0
+  },
+  "Всесоюзное радио онлайн": {
+   "visits": 3,
+   "failures": 0
+  },
+  "42fm radio station": {
+   "visits": 2,
+   "failures": 0
+  },
+  "HearMe - 80s Metal": {
+   "visits": 2,
+   "failures": 0
+  },
+  "HearMe - Top 100 Rock": {
+   "visits": 2,
+   "failures": 0
+  },
+  "Radiominor.ru - Indie Rock Channel": {
+   "visits": 2,
+   "failures": 0
+  },
+  "Radiominor.ru - Russian Rock Channel": {
+   "visits": 1,
+   "failures": 0
+  },
+  "Правильное радио": {
+   "visits": 1,
+   "failures": 0
+  },
+  "Precious Radio Dream": {
+   "visits": 1,
+   "failures": 2
+  },
+  "SITRERADIO": {
+   "visits": 2,
+   "failures": 0
+  },
+  "Сталинград": {
+   "visits": 2,
+   "failures": 4
+  },
+  "101.ru СССР 30-50": {
+   "visits": 3,
+   "failures": 6
+  },
+  "101.ru СССР 50-70": {
+   "visits": 1,
+   "failures": 2
+  },
+  "HearMe - Classical Violin": {
+   "visits": 1,
+   "failures": 2
+  },
+  "Acoustic Blues": {
+   "visits": 2,
+   "failures": 0
+  },
+  "Alex - Best Lounge Music": {
+   "visits": 2,
+   "failures": 0
+  }
+ },
+ "equalizer": {
+  "enabled": true,
+  "preset": "Пользовательский",
+  "gains": [
+   5.0,
+   -4.0,
+   2.0
+  ]
+ }
+}

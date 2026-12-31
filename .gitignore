@@ -1,0 +1,8 @@
+.idea/*
+build/*
+dist/*
+venv/*
+*.xml
+*.html
+__pycache__/
+*.pyc
